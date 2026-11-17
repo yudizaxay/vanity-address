@@ -261,7 +261,7 @@ Also: `generateAddresses`, `validatePattern`, `isValidChain`, `timeoutMs`, rich 
 ├───────────────────┴───┴─────────────────────┤
 │                vanity-core lib              │
 │  ┌────────┐ ┌─────┐ ┌──────────┐ ┌───────┐  │
-│  │ Solana │ │ EVM │ │ Bitcoin… │ │  +28  │  │
+│  │ Solana │ │ EVM │ │ Bitcoin… │ │  +46  │  │
 │  │Grinder │ │Grind│ │ Grinders │ │ more  │  │
 │  └────────┘ └─────┘ └──────────┘ └───────┘  │
 │              ChainGrinder trait             │
