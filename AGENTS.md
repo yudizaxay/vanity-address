@@ -38,18 +38,18 @@ vanity-address/ (workspace root)
 
 ---
 
-## Current version state (as of 2026-11-13)
+## Current version state (as of 2026-11-30)
 
 | Package | Version | Published |
 | ------- | ------- | --------- |
-| vanity-core | **0.8.1** | ✅ crates.io |
-| vanity-address (CLI) | **0.8.1** | ✅ crates.io |
-| vanity-app (desktop) | **0.8.1** | ✅ GitHub Release v0.8.1 (`.dmg` / `.exe`) |
-| vanity-wasm / npm SDK | **0.8.1** | ✅ npm `vanity-address@0.8.1` |
+| vanity-core | **0.8.2** | ✅ crates.io |
+| vanity-address (CLI) | **0.8.2** | ✅ crates.io |
+| vanity-app (desktop) | **0.8.2** | ✅ GitHub Release v0.8.2 (`.dmg` / `.exe`) |
+| vanity-wasm / npm SDK | **0.8.2** | ✅ npm `vanity-address@0.8.2` |
 | Web app (`landing/generate/`) | — | ✅ live at https://vanity-address.online/generate/ |
 
-**Git tags on GitHub:** `v0.3.0` … `v0.8.1`  
-**Latest GitHub Release:** [v0.8.1](https://github.com/yudizaxay/vanity-address/releases/tag/v0.8.1) (v0.8.0 was the first 49-chain release; 0.8.1 = warning-free core build, BCH `verify` fix, more tests)
+**Git tags on GitHub:** `v0.3.0` … `v0.8.2`  
+**Latest GitHub Release:** [v0.8.2](https://github.com/yudizaxay/vanity-address/releases/tag/v0.8.2) — security fix: `sui` and `inj` addresses from 0.8.1 and earlier were wrong
 
 **Website deploy (Cloudflare Pages — GitHub `main` auto-deploys `landing/`):**
 
@@ -73,11 +73,11 @@ cargo publish -p vanity-address
 
 | Channel | Status | User command |
 | ------- | ------ | ------------ |
-| **GitHub Releases** | ✅ v0.8.1 | Download `.dmg`, `.exe`, CLI archives |
-| **crates.io** | ✅ v0.8.1 | `cargo install vanity-address` |
-| **Homebrew tap** | ✅ v0.8.1 | `brew tap yudizaxay/tap && brew trust yudizaxay/tap && brew install vanity-address` |
+| **GitHub Releases** | ✅ v0.8.2 | Download `.dmg`, `.exe`, CLI archives |
+| **crates.io** | ✅ v0.8.2 | `cargo install vanity-address` |
+| **Homebrew tap** | ✅ v0.8.2 | `brew tap yudizaxay/tap && brew trust yudizaxay/tap && brew install vanity-address` |
 | **Homebrew local** | ✅ Works | `brew install --build-from-source ./Formula/vanity-address.rb` |
-| **npm** | ✅ v0.8.1 | `npx vanity-address` / `npm i vanity-address` |
+| **npm** | ✅ v0.8.2 | `npx vanity-address` / `npm i vanity-address` |
 | **Web app** | ✅ Live | https://vanity-address.online/generate/ |
 | **Winget / Scoop / AUR** | ❌ Not yet | Future optional channels |
 
@@ -245,6 +245,9 @@ make homebrew-formula VER=X.Y.Z
 
 ## Pending / optional next steps
 
+- [ ] **Warn affected users:** `npm deprecate "vanity-address@<0.8.2" …`, GitHub Security Advisory; decide on crates.io yank of older versions
+- [ ] Independent key → address vectors for Bitcoin-family forks, puzzle, split-key, btc-taproot (before adding chains)
+- [ ] Next chains (0.9.0): Terra, Kava, Juno, Akash, Stargaze, XDC, Nano
 - [ ] Verify npm README wallet names (Leather/Xverse, Neuron, Electron Cash, Decrediton) — written from memory, unverified
 - [ ] Optional: list chains by name in the main README (currently only the count)
 - [ ] Optional: `verify` compares addresses case-insensitively even for case-sensitive Base58/c32 chains (strictness only; no key risk)
@@ -255,7 +258,12 @@ make homebrew-formula VER=X.Y.Z
 - [ ] Cloudflare Pages: disable Web Analytics (Metrics) so edge stops injecting `beacon.min.js`
 - [x] Faster EVM GPU (incremental EC + batch inversion) — Solana GPU still slower than CPU; NVIDIA/AMD untested
 
-### Recently completed (2026-11-13)
+### Recently completed (2026-11-30)
+
+- [x] **0.8.2 released** on all channels: fixed `sui` (BLAKE2b-256) and `inj` (Ethereum address bytes) derivation; reference vectors for 16 chains + Mysten Sui vectors
+- [x] `scripts/release.sh` first real run; resume after formula commit fixed, `--skip-npm` and npm login check added (npm publish needs an OTP from an interactive terminal: run `./scripts/publish-npm.sh` yourself)
+
+### Completed (2026-11-13)
 
 - [x] **0.8.0 / 0.8.1 released** on GitHub, crates.io, Homebrew tap, npm — 49 chains (+ ZEC/BCH/STX/DCR/CKB)
 - [x] `scripts/release.sh` one-command release (waits on CI/Release workflow between stages)
@@ -285,4 +293,4 @@ make homebrew-formula VER=X.Y.Z
 
 ---
 
-*Last updated: 2026-11-13 — **0.8.1** released on all channels (49 chains incl. ZEC/BCH/STX/DCR/CKB).*
+*Last updated: 2026-11-30 — **0.8.2** released on all channels (Sui + Injective derivation fix).*

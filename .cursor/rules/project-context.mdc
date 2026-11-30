@@ -10,7 +10,7 @@ alwaysApply: true
 ## Quick facts
 
 - Rust workspace: `vanity-core` (engine) + `vanity-address` (CLI) + `vanity-wasm` + `vanity-app` (Tauri desktop)
-- **v0.8.1** live on GitHub Releases, crates.io, Homebrew tap and npm (49 menu chains incl. ZEC/BCH/STX/DCR/CKB); chain logic only in `vanity-core`
+- **v0.8.2** live on GitHub Releases, crates.io, Homebrew tap and npm (49 menu chains). `sui`/`inj` addresses from ≤0.8.1 were wrong; every chain needs an outside key → address vector. Chain logic only in `vanity-core`
 - Web: Cloudflare Pages → https://vanity-address.online/ (GitHub `main`, output dir `landing`, headers in `landing/_headers`)
 - Publish order: `vanity-core` then `vanity-address` (no `#` on same shell line)
 - npm: `prepare-npm.sh` + `build-wasm.sh` then `publish-npm.sh`
