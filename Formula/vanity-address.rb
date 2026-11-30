@@ -14,8 +14,8 @@
 class VanityAddress < Formula
   desc "Fast, local multi-chain vanity address generator"
   homepage "https://vanity-address.online/"
-  url "https://github.com/yudizaxay/vanity-address/archive/refs/tags/v0.8.1.tar.gz"
-  sha256 "172ac36f151db6da878ee0d0b9c67b59b610dbd1776eb993bf965d5c42486768"
+  url "https://github.com/yudizaxay/vanity-address/archive/refs/tags/v0.8.2.tar.gz"
+  sha256 "36ba5400cde47c3a5ca5688b57867462fb3a89ac936b7a69b134e7d1106843a8"
   license "MIT"
   head "https://github.com/yudizaxay/vanity-address.git", branch: "main"
 
