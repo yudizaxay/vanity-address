@@ -210,6 +210,10 @@ Solana SDK compile is heavy (3–8 min first time). Documented in `docs/INSTALL.
 - Release scripts run under bash; on macOS use `sed -i ''` and remember zsh does not word-split unquoted vars
 - Local `cargo check --target wasm32-unknown-unknown` may fail on Homebrew rust ("can't find crate for core"); CI's `wasm-sdk` job is authoritative
 
+### Address derivation
+
+- `inj` is **not** a normal Cosmos chain: it uses the Ethereum address bytes (keccak256), fixed in 0.8.2. Any new bech32 chain needs a reference vector for its own derivation, not just a prefix check
+
 ### Dependabot
 
 - `sha3` ignored for major/minor in `.github/dependabot.yml` (manual crypto updates)

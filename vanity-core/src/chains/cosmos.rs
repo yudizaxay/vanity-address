@@ -2,6 +2,7 @@ use crate::chain::{ChainGrinder, GrindAttempt, KeyExport, KeypairResult};
 use crate::pattern::Pattern;
 use bech32::{encode, Bech32, Hrp};
 use secp256k1::SecretKey;
+use sha3::{Digest, Keccak256};
 
 use super::util::{
     bech32_combinations, build_base58_pattern, expected_from_pattern, grind_secp256k1, hash160,
@@ -66,8 +67,15 @@ impl CosmosGrinder {
 
     fn derive(&self, secret: &SecretKey) -> String {
         let secp = secp256k1::Secp256k1::new();
-        let pubkey = secret.public_key(&secp).serialize();
-        let hash = hash160(&pubkey);
+        let public_key = secret.public_key(&secp);
+        // Injective uses eth_secp256k1: the account is the Ethereum address bytes
+        // (keccak256 of the uncompressed key), not the Cosmos hash160.
+        let hash: [u8; 20] = if self.id == "inj" {
+            let digest = Keccak256::digest(&public_key.serialize_uncompressed()[1..]);
+            digest[12..].try_into().expect("20 bytes")
+        } else {
+            hash160(&public_key.serialize())
+        };
         let hrp = Hrp::parse(self.hrp).expect("valid hrp");
         encode::<Bech32>(hrp, &hash).expect("valid bech32 address")
     }
@@ -144,13 +152,58 @@ impl ChainGrinder for CosmosGrinder {
 #[cfg(test)]
 mod tests {
     use super::CosmosGrinder;
-    use crate::chain::ChainGrinder;
+    use crate::chain::{ChainGrinder, GrindAttempt};
 
     #[test]
     fn cosmos_address_has_prefix() {
         let g = CosmosGrinder::cosmos();
         let (addr, _) = g.grind_attempt();
         assert!(addr.starts_with("cosmos1"));
+    }
+
+    fn address_for_key_one(g: CosmosGrinder) -> String {
+        let mut key = [0u8; 32];
+        key[31] = 1;
+        g.finalize(GrindAttempt::Secret32(key)).address
+    }
+
+    fn payload(address: &str) -> String {
+        hex::encode(bech32::decode(address).expect("bech32").1)
+    }
+
+    #[test]
+    fn injective_uses_ethereum_address_bytes() {
+        // Key 1 → Ethereum 0x7e5f4552091a69125d5dfcb7b8c2659029395bdf.
+        let address = address_for_key_one(CosmosGrinder::injective());
+        assert!(address.starts_with("inj1"), "{address}");
+        assert_eq!(
+            payload(&address),
+            "7e5f4552091a69125d5dfcb7b8c2659029395bdf"
+        );
+    }
+
+    #[test]
+    fn injective_docs_address_pair_encodes_the_same_bytes() {
+        // https://docs.injective.network/defi/wallet/accounts
+        assert_eq!(
+            payload("inj14au322k9munkmx5wrchz9q30juf5wjgz2cfqku"),
+            "af79152ac5df276d9a8e1e2e22822f9713474902"
+        );
+    }
+
+    #[test]
+    fn other_cosmos_chains_keep_hash160() {
+        // Key 1 → hash160 of the compressed generator point.
+        for g in [
+            CosmosGrinder::cosmos(),
+            CosmosGrinder::sei(),
+            CosmosGrinder::dydx(),
+        ] {
+            assert_eq!(
+                payload(&address_for_key_one(g)),
+                "751e76e8199196d454941c45d1b3a323f1433bd6"
+            );
+        }
     }
 
     #[test]
