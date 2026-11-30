@@ -119,4 +119,61 @@ mod tests {
         assert!(verify_address("bch", bare, &key).is_ok());
         assert!(verify_address("bch", &addr, &key).is_ok());
     }
+
+    /// Full derivation (key → address) pinned against references produced outside
+    /// this codebase: published vectors and an independent Python implementation.
+    /// A prefix or round-trip test cannot catch a wrong hash; this can.
+    #[test]
+    fn derivation_matches_independent_references() {
+        // RFC 8032 test 1 seed (ed25519 chains) and private key 1 (secp256k1 chains).
+        let ed = "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60";
+        let one = "0000000000000000000000000000000000000000000000000000000000000001";
+        let ed_cases = [
+            ("sol", "FVen3X669xLzsi6N2V91DoiyzHzg1uAgqiT8jZ9nS96Z"),
+            (
+                "near",
+                "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            ),
+            (
+                "hedera",
+                "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+            ),
+            (
+                "sui",
+                "0x304af458e90e97c841685b8cbbc59b909f3e2cf150df590ada4c81452c29737d",
+            ),
+            (
+                "aptos",
+                "0x63c5215e87770d17b9f4cd47c777e322f4eb152cfd2054c1080fd9d57c48913b",
+            ),
+            (
+                "xlm",
+                "GDLVVGABQKYQVN6VJP7NHSLEA45A5YLS6PNKMIZFV4BBU2HXA5IRVHUR",
+            ),
+            (
+                "icp",
+                "e73il-iz5tp-nkgt7-idxyw-ngkah-47bpv-qdase-pzde6-g6vwc-a3eql-jae",
+            ),
+            (
+                "ada",
+                "addr1vy6aahffs2sreuu70h8q8jpen98lmmpwc6cy788j6s8xrgcpajqhn",
+            ),
+        ];
+        for (id, want) in ed_cases {
+            verify_address(id, want, ed).unwrap_or_else(|e| panic!("{id}: {e}"));
+        }
+        let secp_cases = [
+            ("btc", "1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH"),
+            ("btc-segwit", "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4"),
+            ("evm", "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf"),
+            ("trx", "TMVQGm1qAQYVdetCeGRRkTWYYrLXuHK2HC"),
+            ("ltc", "LVuDpNCSSj6pQ7t9Pv6d6sUkLKoqDEVUnJ"),
+            ("doge", "DFpN6QqFfUm3gKNaxN6tNcab1FArL9cZLE"),
+            ("xrp", "rBgGZ9tc4him9KBzD8fKFiQz3fSZpaSwMH"),
+            ("inj", "inj10e0525sfrf53yh2aljmm3sn9jq5njk7lwfmzjf"),
+        ];
+        for (id, want) in secp_cases {
+            verify_address(id, want, one).unwrap_or_else(|e| panic!("{id}: {e}"));
+        }
+    }
 }

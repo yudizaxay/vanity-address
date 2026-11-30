@@ -16,7 +16,7 @@ vanity-address
 
 ```
 ╔══════════════════════════════════════════╗
-║         vanity-address  v0.8.1           ║
+║         vanity-address  v0.8.2           ║
 ╚══════════════════════════════════════════╝
 
   [1]  Start a new grind
@@ -221,7 +221,7 @@ Example success payload:
 
 ```json
 {
-  "version": "0.8.1",
+  "version": "0.8.2",
   "chain": "sol",
   "chain_name": "Solana",
   "pattern": {

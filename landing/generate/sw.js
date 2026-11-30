@@ -1,5 +1,5 @@
 // Offline copy of this page's own files. Never sees keys: it only stores static assets fetched from this site.
-const CACHE = "vanity-generate-v41";
+const CACHE = "vanity-generate-v42";
 
 const ICONS = [
   "ada", "algo", "apt", "atom", "bch", "btc", "btg", "cdn", "ckb", "dash", "dcr", "dgb", "doge", "dot", "dydx",
