@@ -212,7 +212,9 @@ Solana SDK compile is heavy (3–8 min first time). Documented in `docs/INSTALL.
 
 ### Address derivation
 
-- `inj` is **not** a normal Cosmos chain: it uses the Ethereum address bytes (keccak256), fixed in 0.8.2. Any new bech32 chain needs a reference vector for its own derivation, not just a prefix check
+- `inj` is **not** a normal Cosmos chain: it uses the Ethereum address bytes (keccak256), fixed in 0.8.2. Sui is BLAKE2b-**256** (fixed in 0.8.2; truncated 512 is wrong)
+- Every new chain needs a key → address vector from outside this codebase in `verify.rs` (`derivation_matches_independent_references`); prefix and round-trip tests cannot catch a wrong hash
+- Not yet independently verified: Bitcoin-family forks, puzzle, split-key, btc-taproot
 
 ### Dependabot
 

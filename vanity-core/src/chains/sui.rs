@@ -1,11 +1,10 @@
 use super::util::Keypair;
 use crate::chain::{ChainGrinder, GrindAttempt, KeyExport, KeypairResult};
 use crate::pattern::Pattern;
-use blake2::{Blake2b512, Digest};
 
 use super::util::{
-    build_hex_pattern, expected_from_pattern, grind_ed25519, hex_combinations, keypair_from_secret,
-    matches_pattern, secret_from_attempt,
+    blake2b_var, build_hex_pattern, expected_from_pattern, grind_ed25519, hex_combinations,
+    keypair_from_secret, matches_pattern, secret_from_attempt,
 };
 
 #[derive(Clone, Default)]
@@ -14,11 +13,12 @@ pub struct SuiGrinder;
 impl SuiGrinder {
     fn derive_address(keypair: &Keypair) -> String {
         let pubkey = keypair.pubkey().to_bytes();
-        let mut hasher = Blake2b512::new();
-        hasher.update([0u8]); // Ed25519 signature scheme flag
-        hasher.update(pubkey);
-        let digest = hasher.finalize();
-        format!("0x{}", hex::encode(&digest[..32]))
+        // Sui: BLAKE2b-256(flag || pubkey). Not a truncated BLAKE2b-512 — the output
+        // length is part of the BLAKE2b parameters, so the two hashes differ.
+        let mut input = Vec::with_capacity(33);
+        input.push(0u8); // Ed25519 signature scheme flag
+        input.extend_from_slice(&pubkey);
+        format!("0x{}", hex::encode(blake2b_var(&input, 32)))
     }
 }
 
