@@ -6,6 +6,7 @@
 #   ./scripts/release.sh --dry-run       # preflight checks + print the plan, change nothing
 #   ./scripts/release.sh --yes           # no confirmation prompts
 #   ./scripts/release.sh --skip-local    # skip the local `make check-ci`
+#   ./scripts/release.sh --skip-npm      # everything except npm (re-run later without it)
 #
 # Safe to re-run: every step detects work that is already done (tag pushed,
 # release built, crate published, ...) and skips it, so after a failure just fix
@@ -37,13 +38,15 @@ VERSION=""
 DRY_RUN=false
 ASSUME_YES=false
 SKIP_LOCAL=false
+SKIP_NPM=false
 
 for arg in "$@"; do
   case "${arg}" in
     --dry-run) DRY_RUN=true ;;
     --yes|-y) ASSUME_YES=true ;;
     --skip-local) SKIP_LOCAL=true ;;
-    -h|--help) sed -n '2,24p' "$0"; exit 0 ;;
+    --skip-npm) SKIP_NPM=true ;;
+    -h|--help) sed -n '2,25p' "$0"; exit 0 ;;
     -*) echo "Unknown option: ${arg}" >&2; exit 1 ;;
     *) VERSION="${arg#v}" ;;
   esac
@@ -122,6 +125,10 @@ for tool in git gh cargo npm node curl; do
   command -v "${tool}" >/dev/null || die "Missing tool: ${tool}"
 done
 gh auth status >/dev/null 2>&1 || die "gh is not authenticated — run: gh auth login"
+# Fail before anything is tagged or published, not at the last stage.
+if ! $SKIP_NPM && ! $DRY_RUN; then
+  npm whoami >/dev/null 2>&1 || die "Not logged in to npm — run: npm login (or use --skip-npm)"
+fi
 
 TREE_VERSION="$(cargo_version vanity-core/Cargo.toml)"
 VERSION="${VERSION:-${TREE_VERSION}}"
@@ -157,8 +164,12 @@ ok "version ${VERSION} consistent everywhere, CHANGELOG present"
 TAG_ON_REMOTE=false
 git ls-remote --exit-code --tags origin "refs/tags/${TAG}" >/dev/null 2>&1 && TAG_ON_REMOTE=true
 if $TAG_ON_REMOTE; then
-  tag_commit="$(git rev-list -n1 "${TAG}")"
-  [[ "${tag_commit}" == "$(git rev-parse HEAD)" ]] || die "Tag ${TAG} already exists on a different commit than HEAD — refusing to continue."
+  # Resuming: HEAD may be past the tag (stage 3 commits the formula), but nothing
+  # that goes into the published packages may differ from the tagged commit.
+  git merge-base --is-ancestor "${TAG}^{commit}" HEAD || die "Tag ${TAG} is not an ancestor of HEAD — refusing to continue."
+  changed="$(git diff --name-only "${TAG}^{commit}" HEAD -- . ':!Formula' ':!scripts' ':!AGENTS.md' ':!RELEASING.md' ':!.cursor')"
+  [[ -z "${changed}" ]] || die "HEAD differs from ${TAG} in files that affect the release:
+${changed}"
   warn "Tag ${TAG} already on origin (resuming a previous release)"
 fi
 
@@ -238,7 +249,9 @@ fi
 
 # ---------- 5. npm ----------
 step "5/5 npm"
-if [[ "$(npm view "vanity-address@${VERSION}" version 2>/dev/null || true)" == "${VERSION}" ]]; then
+if $SKIP_NPM; then
+  warn "npm skipped (--skip-npm). Later: npm login && ./scripts/release.sh"
+elif [[ "$(npm view "vanity-address@${VERSION}" version 2>/dev/null || true)" == "${VERSION}" ]]; then
   ok "npm vanity-address@${VERSION} already published"
 else
   ./scripts/build-wasm.sh
@@ -248,5 +261,5 @@ else
 fi
 
 echo
-ok "Release ${TAG} complete."
+if $SKIP_NPM; then warn "Release ${TAG} done EXCEPT npm."; else ok "Release ${TAG} complete."; fi
 echo "Still manual: update AGENTS.md / .cursor/rules status, and check https://github.com/${REPO}/releases/tag/${TAG}"

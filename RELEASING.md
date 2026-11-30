@@ -12,7 +12,7 @@ After bumping versions in all packages and adding the `CHANGELOG.md` section, co
 ```
 
 Each stage waits for the previous one to succeed. It is idempotent — after a failure fix the
-problem and re-run the same command. Options: `--yes`, `--skip-local`, optional explicit version.
+problem and re-run the same command. Options: `--yes`, `--skip-local`, `--skip-npm`, optional explicit version.
 Requires `gh` auth, `cargo`/`npm` logins, `wasm-pack`, and the tap repo at `../homebrew-tap`.
 
 ## Checklist (manual reference)
