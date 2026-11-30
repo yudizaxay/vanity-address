@@ -12,12 +12,15 @@ pub struct SuiGrinder;
 
 impl SuiGrinder {
     fn derive_address(keypair: &Keypair) -> String {
-        let pubkey = keypair.pubkey().to_bytes();
+        Self::address_from_pubkey(&keypair.pubkey().to_bytes())
+    }
+
+    fn address_from_pubkey(pubkey: &[u8; 32]) -> String {
         // Sui: BLAKE2b-256(flag || pubkey). Not a truncated BLAKE2b-512 — the output
         // length is part of the BLAKE2b parameters, so the two hashes differ.
         let mut input = Vec::with_capacity(33);
         input.push(0u8); // Ed25519 signature scheme flag
-        input.extend_from_slice(&pubkey);
+        input.extend_from_slice(pubkey);
         format!("0x{}", hex::encode(blake2b_var(&input, 32)))
     }
 }
@@ -74,5 +77,34 @@ impl ChainGrinder for SuiGrinder {
 
     fn pattern_hint(&self) -> &'static str {
         "Hex characters (0-9, a-f). Optional 0x prefix."
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::SuiGrinder;
+
+    /// Public key → address pairs from Mysten's ts-sdks
+    /// `packages/sui/test/unit/cryptography/ed25519-publickey.test.ts`
+    /// (generated with the Sui CLI).
+    #[test]
+    fn matches_mysten_sdk_vectors() {
+        for (pubkey, address) in [
+            (
+                "51d1915a8a32e3cbc64ecd070689088ace4d2be0d48e259cf4435495c7c20811",
+                "0xd77a6cd55073e98d4029b1b0b8bd8d88f45f343dad2732fc9a7965094e635c55",
+            ),
+            (
+                "d0f4c07d098d89a6e06da93d53fb2d599cca7399ec46aa2475adaa9d5d834df8",
+                "0x7e8fd489c3d3cd9cc7cbcc577dc5d6de831e654edd9997d95c412d013e6eea23",
+            ),
+            (
+                "e8bfe5d2e846b7fffd71fea72d0d3edb852fdaa6a75ff47ab67ee5594257d579",
+                "0x3a1b4410ebe9c3386a429c349ba7929aafab739c277f97f32622b971972a14a2",
+            ),
+        ] {
+            let pubkey: [u8; 32] = hex::decode(pubkey).unwrap().try_into().unwrap();
+            assert_eq!(SuiGrinder::address_from_pubkey(&pubkey), address);
+        }
     }
 }
