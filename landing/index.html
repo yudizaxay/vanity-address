@@ -173,6 +173,8 @@
         --display: "Fraunces", Georgia, serif;
         --sans: "Source Sans 3", system-ui, sans-serif;
         --mono: "IBM Plex Mono", ui-monospace, monospace;
+        /* Sticky nav row height; the hero subtracts this (+1px nav border). */
+        --nav-row: 64px;
       }
 
       * {
@@ -309,7 +311,8 @@
         gap: 16px;
         max-width: 1120px;
         margin: 0 auto;
-        padding: 12px 22px;
+        height: var(--nav-row);
+        padding: 0 22px;
       }
       .brand {
         display: flex;
@@ -401,8 +404,8 @@
       /* ---- hero splash: full-viewport ascii wordmark ----
      Flex column locked to the first screen: ascii shrinks, CTAs never crop. */
       .hero-splash {
-        /* Match sticky nav box (logo + padding). Prefer overshooting so CTAs stay on-screen. */
-        --hero-nav: 72px;
+        /* Exactly the sticky nav box, so the next section never peeks below. */
+        --hero-nav: calc(var(--nav-row) + 1px);
         position: relative;
         box-sizing: border-box;
         min-height: calc(100svh - var(--hero-nav));
@@ -546,9 +549,6 @@
       }
 
       @media (max-width: 900px) {
-        .hero-splash {
-          --hero-nav: 60px;
-        }
         .hero-ctas .btn {
           justify-content: center;
           padding: 12px 16px;
@@ -1261,8 +1261,11 @@
         .wrap {
           padding: 0 16px;
         }
+        :root {
+          --nav-row: 56px;
+        }
         .nav-inner {
-          padding: 10px 16px;
+          padding: 0 16px;
           gap: 10px;
         }
         .brand {
@@ -1278,10 +1281,6 @@
           overflow: hidden;
           text-overflow: ellipsis;
           white-space: nowrap;
-        }
-
-        .hero-splash {
-          --hero-nav: 56px;
         }
         .btn {
           font-size: 0.92rem;
