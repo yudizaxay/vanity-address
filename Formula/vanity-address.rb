@@ -1,8 +1,8 @@
 # Homebrew formula for vanity-address CLI
 #
 # End users (after tap is published):
-#   brew tap yudizaxay/tap
-#   brew trust yudizaxay/tap
+#   brew tap axayrsingh/tap
+#   brew trust axayrsingh/tap
 #   brew install vanity-address
 #
 # From this repo (no tap):
@@ -14,10 +14,10 @@
 class VanityAddress < Formula
   desc "Fast, local multi-chain vanity address generator"
   homepage "https://vanity-address.online/"
-  url "https://github.com/yudizaxay/vanity-address/archive/refs/tags/v0.8.2.tar.gz"
+  url "https://github.com/axayrsingh/vanity-address/archive/refs/tags/v0.8.2.tar.gz"
   sha256 "36ba5400cde47c3a5ca5688b57867462fb3a89ac936b7a69b134e7d1106843a8"
   license "MIT"
-  head "https://github.com/yudizaxay/vanity-address.git", branch: "main"
+  head "https://github.com/axayrsingh/vanity-address.git", branch: "main"
 
   depends_on "rust" => :build
 

@@ -129,6 +129,8 @@ enum Commands {
         #[arg(long)]
         key: String,
     },
+    /// Run built-in key → address vectors and show how well each chain is verified
+    Selftest,
     /// Split-key vanity (Bitcoin-family P2PKH): gen → grind -P → combine
     #[command(name = "split-key")]
     SplitKey {
@@ -367,6 +369,71 @@ fn format_speed(n: f64) -> String {
 
 fn print_error(msg: &str) {
     eprintln!("{} {}", "error:".red().bold(), msg);
+}
+
+fn run_selftest(json: bool) {
+    use vanity_core::selftest::{coverage, run, wallet_chain_ids, Coverage};
+    let results = run();
+    let failed = results.iter().filter(|r| !r.ok()).count();
+    let ids = wallet_chain_ids();
+    let count = |c: Coverage| ids.iter().filter(|id| coverage(id) == Some(c)).count();
+    if json {
+        let chains: Vec<String> = ids
+            .iter()
+            .map(|id| {
+                let c = coverage(id).map(|c| c.label()).unwrap_or("unknown");
+                format!("{{\"chain\":\"{id}\",\"coverage\":\"{c}\"}}")
+            })
+            .collect();
+        println!(
+            "{{\"ok\":{},\"vectors\":{},\"failed\":{},\"chains\":[{}]}}",
+            failed == 0,
+            results.len(),
+            failed,
+            chains.join(",")
+        );
+    } else {
+        println!("  Key → address vectors (pinned from outside this codebase):");
+        for r in &results {
+            match &r.error {
+                None => println!("    {} {}", "✓".green(), r.vector.chain),
+                Some(e) => println!("    {} {}  {}", "✗".red(), r.vector.chain, e),
+            }
+        }
+        println!();
+        println!("  Coverage of {} chains:", ids.len());
+        println!(
+            "    {} full · {} encoding-only · {} unverified",
+            count(Coverage::Full),
+            count(Coverage::EncodingOnly),
+            count(Coverage::Unverified)
+        );
+        for (label, c) in [
+            ("encoding-only", Coverage::EncodingOnly),
+            ("UNVERIFIED   ", Coverage::Unverified),
+        ] {
+            let list: Vec<&str> = ids
+                .iter()
+                .copied()
+                .filter(|id| coverage(id) == Some(c))
+                .collect();
+            println!("    {label}: {}", list.join(", "));
+        }
+        println!();
+        if failed == 0 {
+            println!(
+                "  {}  all {} vectors pass",
+                "✓ selftest".green().bold(),
+                results.len()
+            );
+        } else {
+            println!("  {}  {failed} vector(s) failed", "✗ selftest".red().bold());
+        }
+        println!("  Unverified / encoding-only chains: test with a small amount first.");
+    }
+    if failed > 0 {
+        std::process::exit(1);
+    }
 }
 
 fn exit_error(msg: &str, code: ErrorCode, json: bool) -> ! {
@@ -1116,6 +1183,11 @@ fn main() {
             }
             Err(e) => exit_error(&e, ErrorCode::InvalidArgs, json),
         }
+        return;
+    }
+
+    if let Some(Commands::Selftest) = &cli.command {
+        run_selftest(json);
         return;
     }
 

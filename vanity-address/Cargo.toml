@@ -5,9 +5,9 @@ edition = "2021"
 description = "Fast, offline, multi-chain vanity address generator, no telemetry"
 license = "MIT"
 readme = "../README.md"
-repository = "https://github.com/yudizaxay/vanity-address"
+repository = "https://github.com/axayrsingh/vanity-address"
 homepage = "https://vanity-address.online/"
-documentation = "https://github.com/yudizaxay/vanity-address#readme"
+documentation = "https://github.com/axayrsingh/vanity-address#readme"
 # crates.io allows at most 5 keywords
 keywords = ["vanity", "solana", "ethereum", "bitcoin", "cli"]
 categories = ["command-line-utilities", "cryptography"]

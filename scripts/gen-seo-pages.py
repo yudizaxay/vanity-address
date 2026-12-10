@@ -14,7 +14,7 @@ SITE = "https://vanity-address.online"
 TODAY = "2026-11-12"
 OG = f"{SITE}/assets/og.png"
 FONTS = "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
-GH = "https://github.com/yudizaxay/vanity-address"
+GH = "https://github.com/axayrsingh/vanity-address"
 
 # Existing hand-written pages (kept in sitemap + related links).
 GUIDES = [
@@ -366,7 +366,7 @@ def chain_page(c):
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "TechArticle", "headline": c["title"], "description": c["desc"], "url": f"{SITE}/{path}",
          "image": OG, "datePublished": TODAY, "dateModified": TODAY, "inLanguage": "en",
-         "author": {"@type": "Person", "name": "yudizaxay", "url": "https://github.com/yudizaxay"},
+         "author": {"@type": "Person", "name": "axayrsingh", "url": "https://github.com/axayrsingh"},
          "publisher": {"@type": "Organization", "name": "vanity-address", "url": f"{SITE}/",
                        "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/logo-512.png"}},
          "mainEntityOfPage": f"{SITE}/{path}"},
@@ -526,9 +526,54 @@ table.diff th { color: var(--ink); }
     (ROOT / "vanity-address-difficulty" / "index.html").write_text(page)
 
 
+def verify_page():
+    """/how-we-verify/ — coverage table parsed from vanity-core/src/selftest.rs (no drift)."""
+    import re
+    src = (pathlib.Path(__file__).resolve().parent.parent / "vanity-core/src/selftest.rs").read_text()
+    def const_list(name):
+        m = re.search(r"const %s: &\[&str\] = &\[(.*?)\];" % name, src, re.S)
+        return re.findall(r'"([a-z0-9-]+)"', m.group(1))
+    enc, unv = const_list("ENCODING_ONLY"), const_list("UNVERIFIED")
+    full_extra = const_list("FULL_IN_CHAIN_TESTS")
+    vec = sorted(set(re.findall(r'chain:\s*"([a-z0-9-]+)"', src)))
+    full = sorted(set(vec) | set(full_extra))
+    total = len(full) + len(enc) + len(unv)
+    path = "how-we-verify/"
+    title = "How vanity-address verifies addresses — honest coverage per chain"
+    desc = f"Which of the {total} supported chains have key-to-address test vectors from outside the codebase, which only partly, and which not yet. Run vanity-address selftest yourself."
+    def codes(ids):
+        return ", ".join(f"<code>{e(i)}</code>" for i in ids)
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "name": title, "url": f"{SITE}/{path}", "description": desc, "dateModified": TODAY,
+         "isPartOf": {"@type": "WebSite", "name": "vanity-address", "url": f"{SITE}/"}},
+        breadcrumb([("Home", f"{SITE}/"), ("How we verify", f"{SITE}/{path}")])]}
+    main = f'''      <p class="kicker">Trust</p>
+      <h1>How we verify addresses</h1>
+      <p class="lede">A prefix check cannot catch a wrong hash. Version 0.8.1 shipped wrong <code>sui</code> and <code>inj</code> addresses for exactly that reason, fixed in 0.8.2. Only a key-to-address pair produced outside this codebase can prove a derivation, so this page says plainly where that proof exists.</p>
+      <h2>Check it yourself</h2>
+      <pre><code>vanity-address selftest
+vanity-address verify --chain btc --address &lt;addr&gt; --key &lt;key&gt;</code></pre>
+      <h2>Coverage of {total} chains</h2>
+      <p><strong>Full ({len(full)}):</strong> a secret-to-address vector from an independent source runs in the self-test. {codes(full)}</p>
+      <p><strong>Encoding-only ({len(enc)}):</strong> only the hash-to-address encoding has an outside vector; the secret-to-hash step is not pinned. {codes(enc)}</p>
+      <p><strong>Unverified ({len(unv)}):</strong> no outside vector yet. Send a small test amount first and compare with your wallet. {codes(unv)}</p>
+      <p>CI fails when a chain is added without being classified, so this list cannot drift silently.</p>
+      <h2>What this does not cover</h2>
+      <ul>
+        <li>No third-party audit has been done.</li>
+        <li>Vectors prove the derivation, not the randomness of the key source (the operating system's secure random generator).</li>
+        <li>GPU candidates are always re-derived and verified on the CPU before export.</li>
+      </ul>
+      <p>Details: <a href="{GH}/blob/main/docs/VERIFICATION.md">docs/VERIFICATION.md</a> and the <a href="{GH}/blob/main/docs/SECURITY-MODEL.md">security model</a>.</p>
+      <div class="ctas"><a class="btn btn-primary" href="../generate/">Open the generator</a></div>'''
+    page = head(title, desc, path, "website") + jsonld(ld) + shell(None, main, "")
+    (ROOT / "how-we-verify").mkdir(exist_ok=True)
+    (ROOT / "how-we-verify" / "index.html").write_text(page)
+
+
 def sitemap():
     pages = [("", "1.0"), ("generate/", "0.9")] + [(f"{s}/", "0.85") for s, _ in GUIDES] + [
-        ("chains/", "0.8"), ("vanity-address-difficulty/", "0.8")] + [(f"{c['slug']}/", "0.7") for c in CHAINS]
+        ("chains/", "0.8"), ("vanity-address-difficulty/", "0.8"), ("how-we-verify/", "0.8")] + [(f"{c['slug']}/", "0.7") for c in CHAINS]
     out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for p, _ in pages:
         out.append(f"  <url>\n    <loc>{SITE}/{p}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>")
@@ -541,5 +586,6 @@ if __name__ == "__main__":
         chain_page(c)
     hub_page()
     calc_page()
+    verify_page()
     sitemap()
     print(f"generated {len(CHAINS)} chain pages + hub + calculator + sitemap")

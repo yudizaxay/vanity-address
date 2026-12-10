@@ -5,7 +5,7 @@ Thank you for helping improve **vanity-address**! Contributions of all kinds are
 ## Quick start
 
 ```bash
-git clone https://github.com/yudizaxay/vanity-address.git
+git clone https://github.com/axayrsingh/vanity-address.git
 cd vanity-address
 cargo build --release
 cargo test
@@ -43,7 +43,7 @@ See [SECURITY.md](SECURITY.md) for vulnerability reporting — do not open publi
 | **Docs** | README, chain-specific wallet import notes |
 | **Tests** | Address derivation unit tests, pattern validation |
 
-Not sure where to start? Open an [issue](https://github.com/yudizaxay/vanity-address/issues/new) first — we can align on approach before you code.
+Not sure where to start? Open an [issue](https://github.com/axayrsingh/vanity-address/issues/new) first — we can align on approach before you code.
 
 ---
 
@@ -194,7 +194,7 @@ Copy into your PR (or use the [PR template](.github/PULL_REQUEST_TEMPLATE.md)):
 
 - **Never** commit real private keys or `vanity-results.txt`
 - Vanity grinding is probabilistic — document limitations honestly
-- If you find a security vulnerability, use [GitHub Security Advisories](https://github.com/yudizaxay/vanity-address/security/advisories) (private) — not a public issue
+- If you find a security vulnerability, use [GitHub Security Advisories](https://github.com/axayrsingh/vanity-address/security/advisories) (private) — not a public issue
 
 ---
 

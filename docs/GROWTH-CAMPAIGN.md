@@ -25,13 +25,13 @@
 
 1. Try in 10s: `npx vanity-address`
 2. Site: https://vanity-address.online/
-3. Source / stars: https://github.com/yudizaxay/vanity-address
-4. Installers: https://github.com/yudizaxay/vanity-address/releases/latest
+3. Source / stars: https://github.com/axayrsingh/vanity-address
+4. Installers: https://github.com/axayrsingh/vanity-address/releases/latest
 
 **Secondary (only if audience fits)**
 
 - Rust: `cargo install vanity-address`
-- Mac: `brew tap yudizaxay/tap && brew trust yudizaxay/tap && brew install vanity-address`
+- Mac: `brew tap axayrsingh/tap && brew trust axayrsingh/tap && brew install vanity-address`
 
 ---
 
@@ -140,7 +140,7 @@ keys stay on your machine. MIT, Rust core.
 - npx vanity-address · cargo install vanity-address · GitHub Releases
 
 Site: https://vanity-address.online/
-Repo: https://github.com/yudizaxay/vanity-address
+Repo: https://github.com/axayrsingh/vanity-address
 
 Happy to answer questions about the grinder, pattern engine, or chain coverage.
 ```
@@ -166,7 +166,7 @@ Highlights:
 - No network during grind; MIT
 
 Try: `cargo install vanity-address` or `npx vanity-address`
-Repo: https://github.com/yudizaxay/vanity-address
+Repo: https://github.com/axayrsingh/vanity-address
 
 Curious what Rust folks would want next (GPU path, more chains, CREATE2 depth).
 ```
@@ -189,7 +189,7 @@ export in Phantom-friendly form. Also supports a bunch of other chains if you
 cross-ecosystem.
 
 `npx vanity-address`
-https://github.com/yudizaxay/vanity-address
+https://github.com/axayrsingh/vanity-address
 
 Not financial advice — treat vanity keys like any wallet key. Happy to take
 bug reports.
@@ -212,7 +212,7 @@ salt grind helper for contract vanity.
 Point of the project: no hosted keygen. Rust, MIT, also covers non-EVM chains
 if useful.
 
-`npx vanity-address` · https://github.com/yudizaxay/vanity-address
+`npx vanity-address` · https://github.com/axayrsingh/vanity-address
 
 Feedback on the CREATE2 UX especially welcome.
 ```
@@ -231,7 +231,7 @@ This one grinds on your CPU. Keys never leave the device. Open source (MIT).
 
 Try: npx vanity-address
 Site: https://vanity-address.online/
-GitHub: https://github.com/yudizaxay/vanity-address
+GitHub: https://github.com/axayrsingh/vanity-address
 
 If you work in crypto infra or wallets, I’d love a critical eye on the security
 model and docs.
@@ -250,7 +250,7 @@ vanity-address had to be:
 v0.6.0 is out. If your team ever needs branded deposit addresses or you’re
 evaluating vanity UX, the repo is public:
 
-https://github.com/yudizaxay/vanity-address
+https://github.com/axayrsingh/vanity-address
 
 Still iterating — comments welcome.
 ```

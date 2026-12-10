@@ -2,7 +2,7 @@
 name = "vanity-app"
 version = "0.8.2"
 description = "Desktop UI for Vanity Address"
-authors = ["yudizaxay"]
+authors = ["axayrsingh"]
 edition = "2021"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html

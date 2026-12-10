@@ -2,7 +2,7 @@
 
 Full platform-by-platform instructions for **vanity-address** CLI and the **Vanity Address** desktop app.
 
-**Latest release:** [github.com/yudizaxay/vanity-address/releases/latest](https://github.com/yudizaxay/vanity-address/releases/latest)
+**Latest release:** [github.com/axayrsingh/vanity-address/releases/latest](https://github.com/axayrsingh/vanity-address/releases/latest)
 
 No Rust or Node.js required for pre-built downloads — pick your file, extract, and run.
 
@@ -24,7 +24,7 @@ Chain-by-chain guides and a time estimator: [all chains](https://vanity-address.
 | **Terminal app** | Windows 10 / 11 | `VanityAddress-*-Windows-CLI.zip` |
 | **Terminal app** | Linux | `VanityAddress-*-Linux-CLI.tar.gz` |
 
-> **Tip:** `*` = version number (e.g. `0.8.2`). Prefer [latest release](https://github.com/yudizaxay/vanity-address/releases/latest) for the newest filenames.  
+> **Tip:** `*` = version number (e.g. `0.8.2`). Prefer [latest release](https://github.com/axayrsingh/vanity-address/releases/latest) for the newest filenames.  
 > **Checksum files** (`.sha256`) are optional — for security verification only; most users can skip them.
 
 ---
@@ -33,7 +33,7 @@ Chain-by-chain guides and a time estimator: [all chains](https://vanity-address.
 
 ```bash
 # Replace 0.8.2 with the version on the Releases page if newer
-curl -LO https://github.com/yudizaxay/vanity-address/releases/download/v0.8.2/VanityAddress-0.8.2-Linux-CLI.tar.gz
+curl -LO https://github.com/axayrsingh/vanity-address/releases/download/v0.8.2/VanityAddress-0.8.2-Linux-CLI.tar.gz
 tar xzf VanityAddress-0.8.2-Linux-CLI.tar.gz
 ./vanity-address
 ```
@@ -52,7 +52,7 @@ vanity-address --version
 **Apple Silicon (M1/M2/M3/M4):**
 
 ```bash
-curl -LO https://github.com/yudizaxay/vanity-address/releases/download/v0.8.2/VanityAddress-0.8.2-Mac-AppleSilicon-CLI.tar.gz
+curl -LO https://github.com/axayrsingh/vanity-address/releases/download/v0.8.2/VanityAddress-0.8.2-Mac-AppleSilicon-CLI.tar.gz
 tar xzf VanityAddress-0.8.2-Mac-AppleSilicon-CLI.tar.gz
 ./vanity-address
 ```
@@ -67,7 +67,7 @@ If macOS blocks the binary (“unidentified developer” or **“damaged”**), 
 
 Recommended for Mac users who prefer a graphical wizard.
 
-1. Download **`VanityAddress-*-Mac-AppleSilicon-Desktop.dmg`** from [Releases](https://github.com/yudizaxay/vanity-address/releases/latest)
+1. Download **`VanityAddress-*-Mac-AppleSilicon-Desktop.dmg`** from [Releases](https://github.com/axayrsingh/vanity-address/releases/latest)
 2. **Remove download quarantine** (required for unsigned open-source builds):
    ```bash
    xattr -cr ~/Downloads/VanityAddress-*-Mac-AppleSilicon-Desktop.dmg
@@ -87,7 +87,7 @@ Recommended for Mac users who prefer a graphical wizard.
 
 Recommended for Windows users who prefer a graphical wizard.
 
-1. Download **`VanityAddress-*-Windows-Desktop.exe`** from [Releases](https://github.com/yudizaxay/vanity-address/releases/latest)
+1. Download **`VanityAddress-*-Windows-Desktop.exe`** from [Releases](https://github.com/axayrsingh/vanity-address/releases/latest)
 2. Double-click the installer
 3. If **Windows SmartScreen** appears → **More info → Run anyway** (unsigned open-source build)
 4. Finish the installer, then launch **Vanity Address** from the Start menu
@@ -98,7 +98,7 @@ Recommended for Windows users who prefer a graphical wizard.
 
 ## Windows (CLI)
 
-1. Download **`VanityAddress-*-Windows-CLI.zip`** from [Releases](https://github.com/yudizaxay/vanity-address/releases/latest)
+1. Download **`VanityAddress-*-Windows-CLI.zip`** from [Releases](https://github.com/axayrsingh/vanity-address/releases/latest)
 2. Right-click → **Extract All**
 3. Open the extracted folder and double-click **`vanity-address.exe`**, or in PowerShell:
 
@@ -167,8 +167,8 @@ Get-FileHash VanityAddress-0.8.2-Windows-CLI.zip -Algorithm SHA256
 **Tap (recommended):**
 
 ```bash
-brew tap yudizaxay/tap
-brew trust yudizaxay/tap
+brew tap axayrsingh/tap
+brew trust axayrsingh/tap
 brew install vanity-address
 ```
 
@@ -208,7 +208,7 @@ Requires [Rust](https://rustup.rs/) 1.70+. Installs the latest published CLI fro
 
 | Method | Typical time |
 | ------ | ------------ |
-| [GitHub Releases](https://github.com/yudizaxay/vanity-address/releases/latest) pre-built CLI | ~30 seconds (download + extract) |
+| [GitHub Releases](https://github.com/axayrsingh/vanity-address/releases/latest) pre-built CLI | ~30 seconds (download + extract) |
 | `npm install -g vanity-address` / `npx` | ~30 seconds (binary via npm) |
 | `cargo install` (first time) | ~3–8 minutes |
 | `cargo install` (same machine again) | ~1–2 minutes |
@@ -255,7 +255,7 @@ rm -f vanity-results.txt   # default save file from `--save` / interactive save
 **Requirements:** [Rust](https://rustup.rs/) 1.70+
 
 ```bash
-git clone https://github.com/yudizaxay/vanity-address.git
+git clone https://github.com/axayrsingh/vanity-address.git
 cd vanity-address
 cargo build --release
 ```

@@ -1,7 +1,7 @@
 # AGENTS.md — Project memory & context
 
 > **Purpose:** Resume development quickly. Read this at the start of AI or contributor sessions.  
-> **Repo:** [yudizaxay/vanity-address](https://github.com/yudizaxay/vanity-address)  
+> **Repo:** [axayrsingh/vanity-address](https://github.com/axayrsingh/vanity-address)  
 > **License:** MIT
 
 ---
@@ -49,7 +49,7 @@ vanity-address/ (workspace root)
 | Web app (`landing/generate/`) | — | ✅ live at https://vanity-address.online/generate/ |
 
 **Git tags on GitHub:** `v0.3.0` … `v0.8.2`  
-**Latest GitHub Release:** [v0.8.2](https://github.com/yudizaxay/vanity-address/releases/tag/v0.8.2) — security fix: `sui` and `inj` addresses from 0.8.1 and earlier were wrong
+**Latest GitHub Release:** [v0.8.2](https://github.com/axayrsingh/vanity-address/releases/tag/v0.8.2) — security fix: `sui` and `inj` addresses from 0.8.1 and earlier were wrong
 
 **Website deploy (Cloudflare Pages — GitHub `main` auto-deploys `landing/`):**
 
@@ -75,7 +75,7 @@ cargo publish -p vanity-address
 | ------- | ------ | ------------ |
 | **GitHub Releases** | ✅ v0.8.2 | Download `.dmg`, `.exe`, CLI archives |
 | **crates.io** | ✅ v0.8.2 | `cargo install vanity-address` |
-| **Homebrew tap** | ✅ v0.8.2 | `brew tap yudizaxay/tap && brew trust yudizaxay/tap && brew install vanity-address` |
+| **Homebrew tap** | ✅ v0.8.2 | `brew tap axayrsingh/tap && brew trust axayrsingh/tap && brew install vanity-address` |
 | **Homebrew local** | ✅ Works | `brew install --build-from-source ./Formula/vanity-address.rb` |
 | **npm** | ✅ v0.8.2 | `npx vanity-address` / `npm i vanity-address` |
 | **Web app** | ✅ Live | https://vanity-address.online/generate/ |
@@ -84,12 +84,12 @@ cargo publish -p vanity-address
 ### Homebrew user install (Homebrew 6+)
 
 ```bash
-brew tap yudizaxay/tap
-brew trust yudizaxay/tap   # required once (third-party tap)
+brew tap axayrsingh/tap
+brew trust axayrsingh/tap   # required once (third-party tap)
 brew install vanity-address   # builds from source; 3–8 min first time
 ```
 
-Or trust only the formula: `brew trust --formula yudizaxay/tap/vanity-address`
+Or trust only the formula: `brew trust --formula axayrsingh/tap/vanity-address`
 
 ### Homebrew maintainer flow
 
@@ -99,7 +99,7 @@ git add Formula/vanity-address.rb && git commit && git push
 ./scripts/sync-homebrew-tap.sh --push "vanity-address X.Y.Z"
 ```
 
-Tap repo: https://github.com/yudizaxay/homebrew-tap (already created).  
+Tap repo: https://github.com/axayrsingh/homebrew-tap (already created).  
 Canonical formula: `Formula/vanity-address.rb` → sync copies into tap.  
 Override tap path: `HOMEBREW_TAP_DIR=/path/to/homebrew-tap`.
 
@@ -191,10 +191,10 @@ Solana SDK compile is heavy (3–8 min first time). Documented in `docs/INSTALL.
 ### Homebrew (critical)
 
 - **Formula API:** use `std_cargo_args(path: "vanity-address")` — **not** `std_cargo_install_args` (removed; causes `NoMethodError` on modern Brew)
-- **Tap trust (Homebrew 6+):** users must `brew trust yudizaxay/tap` (or `--formula …`) before install
+- **Tap trust (Homebrew 6+):** users must `brew trust axayrsingh/tap` (or `--formula …`) before install
 - **Other untrusted taps:** if user’s Mac has untrusted taps (e.g. `mongodb/brew`), any `brew install` may fail until those taps are trusted/untapped — not a vanity-address bug. Docs: [docs/HOMEBREW.md](docs/HOMEBREW.md)
 - **Push tap via SSH** if HTTPS 403 (org/auth mismatch)
-- **"No available formula with the name vanity-address"**: plain `brew install` only searches homebrew-core. The user has not added the tap on that Mac — run `brew tap yudizaxay/tap && brew trust yudizaxay/tap` first (or `brew install yudizaxay/tap/vanity-address`)
+- **"No available formula with the name vanity-address"**: plain `brew install` only searches homebrew-core. The user has not added the tap on that Mac — run `brew tap axayrsingh/tap && brew trust axayrsingh/tap` first (or `brew install axayrsingh/tap/vanity-address`)
 
 ### OpenCL (0.7+)
 
@@ -215,6 +215,7 @@ Solana SDK compile is heavy (3–8 min first time). Documented in `docs/INSTALL.
 - `inj` is **not** a normal Cosmos chain: it uses the Ethereum address bytes (keccak256), fixed in 0.8.2. Sui is BLAKE2b-**256** (fixed in 0.8.2; truncated 512 is wrong)
 - Every new chain needs a key → address vector from outside this codebase in `verify.rs` (`derivation_matches_independent_references`); prefix and round-trip tests cannot catch a wrong hash
 - Not yet independently verified: Bitcoin-family forks, puzzle, split-key, btc-taproot
+- Coverage table lives in `vanity-core/src/selftest.rs` (`vanity-address selftest`, docs/VERIFICATION.md). New chain ⇒ classify it there or CI fails; promote to `full` only with an outside vector
 
 ### Dependabot
 

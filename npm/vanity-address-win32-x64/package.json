@@ -6,7 +6,7 @@
   "homepage": "https://vanity-address.online/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yudizaxay/vanity-address.git",
+    "url": "git+https://github.com/axayrsingh/vanity-address.git",
     "directory": "npm/vanity-address-win32-x64"
   },
   "os": [

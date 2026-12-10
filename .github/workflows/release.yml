@@ -200,6 +200,10 @@ jobs:
     name: Publish GitHub Release
     needs: [build-cli, build-desktop]
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@v7
 
@@ -211,6 +215,22 @@ jobs:
 
       - name: List release files
         run: ls -la dist/
+
+      - name: Combined checksums
+        run: |
+          cd dist
+          # Windows .sha256 files have no trailing newline: add one per file.
+          for f in VanityAddress-*.sha256; do cat "$f"; echo; done | sed '/^$/d' | sort -k2 > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v3
+        with:
+          subject-path: |
+            dist/VanityAddress-*.tar.gz
+            dist/VanityAddress-*.zip
+            dist/VanityAddress-*.dmg
+            dist/VanityAddress-*.exe
 
       - name: Compose release notes
         run: |
@@ -225,5 +245,7 @@ jobs:
         with:
           tag_name: ${{ env.RELEASE_VERSION }}
           generate_release_notes: false
-          files: dist/VanityAddress-*.*
+          files: |
+            dist/VanityAddress-*.*
+            dist/SHA256SUMS
           body_path: dist/RELEASE_NOTES.md

@@ -1,16 +1,16 @@
 # homebrew-tap
 
-Homebrew tap for [vanity-address](https://github.com/yudizaxay/vanity-address).
+Homebrew tap for [vanity-address](https://github.com/axayrsingh/vanity-address).
 
 ## Install
 
 ```bash
-brew tap yudizaxay/tap
-brew trust yudizaxay/tap
+brew tap axayrsingh/tap
+brew trust axayrsingh/tap
 brew install vanity-address
 ```
 
-**Homebrew 6+:** third-party taps must be trusted once. If install fails with *untrusted tap*, run `brew trust yudizaxay/tap` (or `brew trust --formula yudizaxay/tap/vanity-address`).
+**Homebrew 6+:** third-party taps must be trusted once. If install fails with *untrusted tap*, run `brew trust axayrsingh/tap` (or `brew trust --formula axayrsingh/tap/vanity-address`).
 
 Builds the CLI from source (requires Rust). First compile often takes 3–8 minutes because of the Solana SDK dependency tree.
 
@@ -25,7 +25,7 @@ brew upgrade vanity-address
 
 ```bash
 brew uninstall vanity-address
-brew untap yudizaxay/tap   # optional
+brew untap axayrsingh/tap   # optional
 ```
 
 ## Maintainer sync
@@ -38,4 +38,4 @@ The canonical formula lives in the main repo at `Formula/vanity-address.rb`. Aft
 ./scripts/sync-homebrew-tap.sh --push "vanity-address 0.7.0"
 ```
 
-See [docs/HOMEBREW.md](https://github.com/yudizaxay/vanity-address/blob/main/docs/HOMEBREW.md) in the main repository.
+See [docs/HOMEBREW.md](https://github.com/axayrsingh/vanity-address/blob/main/docs/HOMEBREW.md) in the main repository.
