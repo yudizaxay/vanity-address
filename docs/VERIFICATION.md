@@ -9,7 +9,7 @@ pair produced **outside this codebase** can.
 
 ```bash
 vanity-address selftest          # runs the pinned vectors, prints per-chain coverage
-vanity-address selftest --json   # machine-readable
+vanity-address --json selftest   # machine-readable
 vanity-address verify --chain btc --address <addr> --key <key>   # one of your own results
 ```
 
