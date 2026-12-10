@@ -146,6 +146,14 @@ shasum -a 256 -c VanityAddress-0.8.2-Linux-CLI.tar.gz.sha256
 Get-FileHash VanityAddress-0.8.2-Windows-CLI.zip -Algorithm SHA256
 ```
 
+From the first release built after 0.8.2, the Release page also has a combined `SHA256SUMS` file and a GitHub build attestation (proof the file was built from this repo):
+
+```bash
+gh attestation verify <downloaded-file> -R axayrsingh/vanity-address
+```
+
+After installing, `vanity-address selftest` checks the built-in key → address vectors.
+
 ---
 
 ## What's inside each archive?

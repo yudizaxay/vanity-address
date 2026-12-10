@@ -435,6 +435,7 @@ def hub_page():
       </ul>
       <h2>Also supported</h2>
       <p>The engine also covers Aptos, Algorand, Cosmos, Celestia, Osmosis, dYdX, Injective, Sei, Filecoin, Hedera, ICP, Kusama, Polkadot, MultiversX, Tezos, EVM L2s such as Base, Arbitrum and Optimism, and many Bitcoin-family forks. Browse the full list in the chain picker of the <a href="../generate/">web generator</a>.</p>
+      <p>How much independent verification each chain has: <a href="../how-we-verify/">how we verify addresses</a>.</p>
       <div class="ctas"><a class="btn btn-primary" href="../generate/">Open the generator</a></div>'''
     page = head(title, desc, path, "website") + jsonld(ld) + shell(None, main, "")
     (ROOT / "chains").mkdir(exist_ok=True)

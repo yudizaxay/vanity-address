@@ -165,6 +165,7 @@ vanity-address --chain sol --suffix moon,pump,dao
 vanity-address --chain btc-segwit --suffix cafe
 vanity-address --chain robinhood --suffix dead
 vanity-address verify --chain sol --address <addr> --key <hex-or-base58>
+vanity-address selftest                              # built-in key → address vectors + per-chain verification coverage
 vanity-address --create2 --deployer 0x… --init-code-hash 0x… --prefix cafe
 vanity-address --chain evm-contract --prefix cafe   # contract address (CREATE, deployer nonce 0)
 vanity-address --chain trx-contract --prefix Cafe   # Tron contract (CREATE, nonce 0)
@@ -310,6 +311,8 @@ Home → Chain → Pattern → Summary → Grind → Result
 > | Verify first | Always double-check the address before sending funds    |
 > | Saved keys   | `--save` files are owner-only (`0600`) on macOS/Linux; secrets are wiped from memory after use |
 > | Open source  | Audit the code — trust, but verify                      |
+
+How addresses are verified (and which chains are not yet independently verified): [docs/VERIFICATION.md](https://github.com/axayrsingh/vanity-address/blob/main/docs/VERIFICATION.md) · [vanity-address.online/how-we-verify](https://vanity-address.online/how-we-verify/)
 
 Policy: [SECURITY.md](https://github.com/axayrsingh/vanity-address/blob/main/SECURITY.md) · Threat model: [docs/SECURITY-MODEL.md](https://github.com/axayrsingh/vanity-address/blob/main/docs/SECURITY-MODEL.md)
 

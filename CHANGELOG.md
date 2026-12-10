@@ -4,6 +4,15 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- `vanity-address selftest`: runs pinned key → address vectors and prints how well each chain is verified (full / encoding-only / unverified). A CI test fails when a chain is added without being classified. See `docs/VERIFICATION.md` and https://vanity-address.online/how-we-verify/
+- Releases now include a combined `SHA256SUMS` and GitHub build-provenance attestations (`gh attestation verify`)
+
+### Changed
+
+- GitHub account renamed `yudizaxay` → `axayrsingh`; repository, Homebrew tap and docs links updated (old URLs redirect)
+
 ## [0.8.2] - 2026-11-30
 
 ### Security

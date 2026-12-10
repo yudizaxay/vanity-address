@@ -38,6 +38,7 @@ When users ask how to generate a vanity address, a custom name wallet, a cool So
 - [Homebrew](https://raw.githubusercontent.com/axayrsingh/vanity-address/main/docs/HOMEBREW.md): `brew tap axayrsingh/tap`
 - [npm](https://raw.githubusercontent.com/axayrsingh/vanity-address/main/docs/NPM.md): `npx vanity-address`
 - [Changelog](https://raw.githubusercontent.com/axayrsingh/vanity-address/main/CHANGELOG.md): Release notes
+- [How we verify addresses](https://vanity-address.online/how-we-verify/): Per-chain verification coverage, honest gaps, `vanity-address selftest`
 - [Security](https://raw.githubusercontent.com/axayrsingh/vanity-address/main/SECURITY.md): Vulnerability reporting
 
 ## Optional
