@@ -1,14 +1,14 @@
 # Homebrew distribution
 
-Install the **CLI** on macOS and Linux via Homebrew. The desktop app (`.dmg` / `.exe`) is not distributed through Homebrew — use [GitHub Releases](https://github.com/yudizaxay/vanity-address/releases/latest).
+Install the **CLI** on macOS and Linux via Homebrew. The desktop app (`.dmg` / `.exe`) is not distributed through Homebrew — use [GitHub Releases](https://github.com/axayrsingh/vanity-address/releases/latest).
 
 ## For users
 
 ### Option A — Tap (recommended)
 
 ```bash
-brew tap yudizaxay/tap
-brew trust yudizaxay/tap
+brew tap axayrsingh/tap
+brew trust axayrsingh/tap
 brew install vanity-address
 vanity-address --version
 ```
@@ -16,7 +16,7 @@ vanity-address --version
 On **Homebrew 6+**, third-party taps must be trusted once before install (security). Trust only this formula instead of the whole tap:
 
 ```bash
-brew trust --formula yudizaxay/tap/vanity-address
+brew trust --formula axayrsingh/tap/vanity-address
 ```
 
 ### Untrusted tap error
@@ -24,8 +24,8 @@ brew trust --formula yudizaxay/tap/vanity-address
 If you see:
 
 ```text
-Error: Refusing to load formula yudizaxay/tap/vanity-address from untrusted tap yudizaxay/tap.
-Run `brew trust --formula yudizaxay/tap/vanity-address` or `brew trust yudizaxay/tap` to trust it.
+Error: Refusing to load formula axayrsingh/tap/vanity-address from untrusted tap axayrsingh/tap.
+Run `brew trust --formula axayrsingh/tap/vanity-address` or `brew trust axayrsingh/tap` to trust it.
 ```
 
 Run one of the `brew trust` commands above, then `brew install vanity-address` again. See [Homebrew tap trust](https://docs.brew.sh/Tap-Trust).
@@ -54,10 +54,10 @@ brew trust --formula mongodb/brew/mongodb-database-tools
 brew install vanity-address
 ```
 
-**Fix C — fully qualified install** (after `brew trust yudizaxay/tap`):
+**Fix C — fully qualified install** (after `brew trust axayrsingh/tap`):
 
 ```bash
-brew install yudizaxay/tap/vanity-address
+brew install axayrsingh/tap/vanity-address
 ```
 
 If it still fails, trust or untap the other taps listed in the warning (`antoniorodr/memo`, `cloudflare/cloudflare`, `ngrok/ngrok`, etc.) — only for taps you actually use.
@@ -67,7 +67,7 @@ If it still fails, trust or untap the other taps listed in the warning (`antonio
 ### Option B — From a git clone
 
 ```bash
-git clone https://github.com/yudizaxay/vanity-address.git
+git clone https://github.com/axayrsingh/vanity-address.git
 cd vanity-address
 brew install --build-from-source ./Formula/vanity-address.rb
 ```
@@ -75,7 +75,7 @@ brew install --build-from-source ./Formula/vanity-address.rb
 ### Option C — Latest `main` (bleeding edge)
 
 ```bash
-brew install --HEAD yudizaxay/tap/vanity-address
+brew install --HEAD axayrsingh/tap/vanity-address
 # or from local formula with `head` in Formula/vanity-address.rb:
 brew install --HEAD --build-from-source ./Formula/vanity-address.rb
 ```
@@ -84,7 +84,7 @@ brew install --HEAD --build-from-source ./Formula/vanity-address.rb
 
 | Topic | Detail |
 | ----- | ------ |
-| **Tap trust (Homebrew 6+)** | Run `brew trust yudizaxay/tap` once before first install |
+| **Tap trust (Homebrew 6+)** | Run `brew trust axayrsingh/tap` once before first install |
 | **Compile time** | 3–8 min first install (Solana SDK); normal for this project |
 | **Rust** | Formula depends on `rust` as a build dependency |
 | **Faster install** | Use [pre-built CLI binaries](INSTALL.md#which-file-do-i-need) (~30s download) |
@@ -97,22 +97,22 @@ brew install --HEAD --build-from-source ./Formula/vanity-address.rb
 ### Architecture
 
 ```text
-vanity-address repo                    yudizaxay/homebrew-tap repo
+vanity-address repo                    axayrsingh/homebrew-tap repo
 ├── Formula/vanity-address.rb  ──sync──► Formula/vanity-address.rb
 └── scripts/
     ├── update-homebrew-formula.sh
     └── sync-homebrew-tap.sh
 ```
 
-Homebrew tap naming: repo `homebrew-tap` under user `yudizaxay` → `brew tap yudizaxay/tap`.
+Homebrew tap naming: repo `homebrew-tap` under user `axayrsingh` → `brew tap axayrsingh/tap`.
 
 ### One-time tap setup
 
-1. Tap repo: **https://github.com/yudizaxay/homebrew-tap** (created)
+1. Tap repo: **https://github.com/axayrsingh/homebrew-tap** (created)
 2. Clone it next to this repo:
 
 ```bash
-git clone https://github.com/yudizaxay/homebrew-tap.git ../homebrew-tap
+git clone https://github.com/axayrsingh/homebrew-tap.git ../homebrew-tap
 ```
 
 3. Initial sync:
@@ -124,8 +124,8 @@ git clone https://github.com/yudizaxay/homebrew-tap.git ../homebrew-tap
 4. Tell users:
 
 ```bash
-brew tap yudizaxay/tap
-brew trust yudizaxay/tap
+brew tap axayrsingh/tap
+brew trust axayrsingh/tap
 brew install vanity-address
 ```
 

@@ -37,7 +37,7 @@ function resolveBinary() {
     console.error(
       `vanity-address: unsupported platform ${key}.\n` +
         `Supported: ${Object.keys(PACKAGE_BY_PLATFORM).join(", ")}\n` +
-        `Download a pre-built CLI from https://github.com/yudizaxay/vanity-address/releases/latest`,
+        `Download a pre-built CLI from https://github.com/axayrsingh/vanity-address/releases/latest`,
     );
     process.exit(1);
   }
@@ -49,7 +49,7 @@ function resolveBinary() {
     console.error(
       `vanity-address: optional package "${pkg}" is not installed.\n` +
         `Try: npm install -g vanity-address\n` +
-        `Or download from https://github.com/yudizaxay/vanity-address/releases/latest`,
+        `Or download from https://github.com/axayrsingh/vanity-address/releases/latest`,
     );
     process.exit(1);
   }

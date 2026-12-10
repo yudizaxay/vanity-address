@@ -10,7 +10,9 @@
 | **Terminal app** | Linux | **VanityAddress-*-Linux-CLI.tar.gz** |
 
 > **Not sure?** Mac with Apple chip → download the **Desktop .dmg**. Windows → download the **Desktop .exe** installer.  
-> Each file has a matching `.sha256` checksum (optional, for security verification).
+> Each file has a matching `.sha256` checksum, and `SHA256SUMS` lists them all.  
+> Check a download was built from this repo: `gh attestation verify <file> -R axayrsingh/vanity-address`  
+> Check your install: `vanity-address selftest` — see [how addresses are verified](https://github.com/axayrsingh/vanity-address/blob/main/docs/VERIFICATION.md).
 
 ### After downloading
 

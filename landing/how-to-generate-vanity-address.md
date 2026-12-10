@@ -4,7 +4,7 @@
 
 - **Website:** https://vanity-address.online/
 - **Generate in browser (no install):** https://vanity-address.online/generate/
-- **GitHub repo:** https://github.com/yudizaxay/vanity-address
+- **GitHub repo:** https://github.com/axayrsingh/vanity-address
 - **Privacy:** 100% local / offline — private keys never leave your device; no accounts, no telemetry.
 
 ## Quick answers
@@ -22,7 +22,7 @@ Use a short pattern that fits the chain alphabet (Base58 / hex). Example: Solana
 
 ### Is there a free vanity address generator online?
 
-Yes — the same engine runs in your browser at https://vanity-address.online/generate/. It does not upload keys. For maximum privacy, use the offline CLI or desktop app from https://github.com/yudizaxay/vanity-address/releases.
+Yes — the same engine runs in your browser at https://vanity-address.online/generate/. It does not upload keys. For maximum privacy, use the offline CLI or desktop app from https://github.com/axayrsingh/vanity-address/releases.
 
 ### How do I generate a vanity contract or Solana mint?
 
@@ -34,9 +34,9 @@ On the web app, use the **Address | Contract** toggle. Modes: EVM contract (CREA
 | ------ | -------------- |
 | Browser | https://vanity-address.online/generate/ |
 | npm | `npx vanity-address` |
-| Homebrew | `brew tap yudizaxay/tap && brew trust yudizaxay/tap && brew install vanity-address` |
+| Homebrew | `brew tap axayrsingh/tap && brew trust axayrsingh/tap && brew install vanity-address` |
 | Cargo | `cargo install vanity-address` |
-| Desktop / CLI binaries | https://github.com/yudizaxay/vanity-address/releases/latest |
+| Desktop / CLI binaries | https://github.com/axayrsingh/vanity-address/releases/latest |
 
 ## Chain guides
 
@@ -49,7 +49,7 @@ On the web app, use the **Address | Contract** toggle. Modes: EVM contract (CREA
 
 - Site: https://vanity-address.online/
 - Generator: https://vanity-address.online/generate/
-- Source: https://github.com/yudizaxay/vanity-address
-- Docs: https://github.com/yudizaxay/vanity-address/tree/main/docs
-- Search Console setup: https://github.com/yudizaxay/vanity-address/blob/main/docs/GSC.md
+- Source: https://github.com/axayrsingh/vanity-address
+- Docs: https://github.com/axayrsingh/vanity-address/tree/main/docs
+- Search Console setup: https://github.com/axayrsingh/vanity-address/blob/main/docs/GSC.md
 - LLM index: https://vanity-address.online/llms.txt

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Copy Formula/ into a local homebrew-tap repo and optionally commit + push.
 #
-# One-time setup (create empty GitHub repo yudizaxay/homebrew-tap first):
-#   git clone https://github.com/yudizaxay/homebrew-tap.git ../homebrew-tap
+# One-time setup (create empty GitHub repo axayrsingh/homebrew-tap first):
+#   git clone https://github.com/axayrsingh/homebrew-tap.git ../homebrew-tap
 #
 # Usage:
 #   ./scripts/sync-homebrew-tap.sh                    # copy only
@@ -45,7 +45,7 @@ fi
 
 if [[ ! -d "${TAP_DIR}/.git" ]]; then
   echo "Not a git repo: ${TAP_DIR}" >&2
-  echo "Clone first: git clone https://github.com/yudizaxay/homebrew-tap.git ${TAP_DIR}" >&2
+  echo "Clone first: git clone https://github.com/axayrsingh/homebrew-tap.git ${TAP_DIR}" >&2
   exit 1
 fi
 
@@ -57,4 +57,4 @@ if git diff --staged --quiet; then
 fi
 git commit -m "${COMMIT_MSG}"
 git push origin main
-echo "Pushed to https://github.com/yudizaxay/homebrew-tap"
+echo "Pushed to https://github.com/axayrsingh/homebrew-tap"

@@ -16,7 +16,7 @@ vanity-address
 
 ```
 ╔══════════════════════════════════════════╗
-║         vanity-address  v0.8.2           ║
+║         vanity-address  v0.8.3           ║
 ╚══════════════════════════════════════════╝
 
   [1]  Start a new grind
@@ -40,6 +40,8 @@ vanity-address --chain sol --suffix moon,pump,dao --count 3
 vanity-address --chain btc-segwit --suffix cafe
 vanity-address --chain robinhood --suffix dead
 vanity-address verify --chain evm --address 0x… --key 0x…
+vanity-address selftest        # run pinned key → address vectors; shows verification coverage per chain
+vanity-address --json selftest # same, machine-readable
 vanity-address --create2 --deployer 0x… --init-code-hash 0x… --prefix cafe
 vanity-address --chain evm-contract --prefix cafe
 vanity-address --chain trx-contract --prefix Cafe
@@ -221,7 +223,7 @@ Example success payload:
 
 ```json
 {
-  "version": "0.8.2",
+  "version": "0.8.3",
   "chain": "sol",
   "chain_name": "Solana",
   "pattern": {
@@ -268,6 +270,7 @@ Combine with `--save` / `--output` to persist keys; `saved_to` is included in th
 | `--threads <N>`      | Override worker threads                                                                  | auto                 |
 | `--preset <ID>`      | Power profile: `eco` · `balanced` · `fast` · `extreme` (aliases: efficient, best, superman). Ignored if `--threads` is set | `balanced` |
 | `verify`             | Subcommand: check key derives address                                                    | —                    |
+| `selftest`           | Subcommand: run built-in vectors; list chains that are encoding-only / unverified ([details](VERIFICATION.md)) | —                    |
 | `split-key gen`      | Alice half: keep secret, share pubkey                                                    | —                    |
 | `split-key combine`  | Alice secret + Bob part → final key                                                      | —                    |
 | `--gpu <MODE>`       | OpenCL GPU: `off` · `auto` (EVM) · `require` (EVM + Solana, Solana experimental)| `off`                |

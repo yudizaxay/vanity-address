@@ -18,7 +18,7 @@
 
 **Do not** open a public GitHub issue for security-sensitive reports.
 
-1. Email or DM the maintainer via [GitHub profile](https://github.com/yudizaxay) with **“vanity-address security”** in the subject.
+1. Email or DM the maintainer via [GitHub profile](https://github.com/axayrsingh) with **“vanity-address security”** in the subject.
 2. Include steps to reproduce, affected version, and impact assessment.
 3. Allow up to **7 days** for an initial response.
 

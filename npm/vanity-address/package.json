@@ -1,9 +1,9 @@
 {
   "name": "vanity-address",
-  "version": "0.8.2",
+  "version": "0.8.3",
   "description": "Fast, offline, multi-chain vanity address generator — CLI + WASM SDK, no telemetry",
   "license": "MIT",
-  "author": "yudizaxay",
+  "author": "axayrsingh",
   "main": "./src/index.js",
   "types": "./src/index.d.ts",
   "type": "commonjs",
@@ -11,10 +11,10 @@
   "homepage": "https://vanity-address.online/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yudizaxay/vanity-address.git"
+    "url": "git+https://github.com/axayrsingh/vanity-address.git"
   },
   "bugs": {
-    "url": "https://github.com/yudizaxay/vanity-address/issues"
+    "url": "https://github.com/axayrsingh/vanity-address/issues"
   },
   "keywords": [
     "vanity-address",
@@ -89,10 +89,10 @@
     "node": ">=18"
   },
   "optionalDependencies": {
-    "vanity-address-darwin-arm64": "0.8.2",
-    "vanity-address-darwin-x64": "0.8.2",
-    "vanity-address-linux-x64": "0.8.2",
-    "vanity-address-win32-x64": "0.8.2"
+    "vanity-address-darwin-arm64": "0.8.3",
+    "vanity-address-darwin-x64": "0.8.3",
+    "vanity-address-linux-x64": "0.8.3",
+    "vanity-address-win32-x64": "0.8.3"
   },
   "preferGlobal": true
 }

@@ -28,7 +28,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "${ROOT}"
 
-REPO="yudizaxay/vanity-address"
+REPO="axayrsingh/vanity-address"
 CI_TIMEOUT="${CI_TIMEOUT:-1800}"        # seconds to wait for a CI run
 RELEASE_TIMEOUT="${RELEASE_TIMEOUT:-3600}"
 INDEX_TIMEOUT="${INDEX_TIMEOUT:-600}"

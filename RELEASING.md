@@ -36,8 +36,8 @@ git tag -a v0.3.7 -m "v0.3.7"
 git push origin v0.3.7
 ```
 
-7. Watch the [Release workflow](https://github.com/yudizaxay/vanity-address/actions/workflows/release.yml)
-8. Verify assets on the [Releases](https://github.com/yudizaxay/vanity-address/releases) page
+7. Watch the [Release workflow](https://github.com/axayrsingh/vanity-address/actions/workflows/release.yml)
+8. Verify assets on the [Releases](https://github.com/axayrsingh/vanity-address/releases) page
 9. Publish crates.io (`vanity-core` then `vanity-address`)
 10. Build the SDK's wasm artifacts: `./scripts/build-wasm.sh` (writes into
     `npm/vanity-address/wasm/` — required before packing/publishing since
@@ -76,7 +76,7 @@ After tagging `vX.Y.Z`:
 git add Formula/vanity-address.rb
 ```
 
-**One-time:** create GitHub repo `yudizaxay/homebrew-tap`, clone to `../homebrew-tap`, then after each release:
+**One-time:** create GitHub repo `axayrsingh/homebrew-tap`, clone to `../homebrew-tap`, then after each release:
 
 ```bash
 ./scripts/sync-homebrew-tap.sh --push "vanity-address X.Y.Z"
@@ -85,8 +85,8 @@ git add Formula/vanity-address.rb
 Users install via tap:
 
 ```bash
-brew tap yudizaxay/tap
-brew trust yudizaxay/tap
+brew tap axayrsingh/tap
+brew trust axayrsingh/tap
 brew install vanity-address
 ```
 
@@ -142,7 +142,7 @@ cargo install vanity-address
 - After CI fixes, **move the tag** to the latest commit or run workflow manually from `main`:
   ```bash
   git tag -fa v0.3.7 -m "v0.3.7"
-  git push origin v0.3.7 --force   # requires yudizaxay account
+  git push origin v0.3.7 --force   # requires axayrsingh account
   ```
 - Desktop `.dmg` is built on macOS arm64 runners; Windows desktop NSIS `.exe` on `windows-latest`
 - Intel macOS CLI is cross-compiled on `macos-latest` with `x86_64-apple-darwin`

@@ -8,6 +8,7 @@ pub mod grinder;
 pub mod pattern;
 #[cfg(feature = "native")]
 pub mod secure_file;
+pub mod selftest;
 #[cfg(feature = "native")]
 pub mod system;
 pub mod verify;

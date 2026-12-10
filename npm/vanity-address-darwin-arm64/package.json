@@ -1,12 +1,12 @@
 {
   "name": "vanity-address-darwin-arm64",
-  "version": "0.8.2",
+  "version": "0.8.3",
   "description": "macOS Apple Silicon binary for vanity-address",
   "license": "MIT",
   "homepage": "https://vanity-address.online/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yudizaxay/vanity-address.git",
+    "url": "git+https://github.com/axayrsingh/vanity-address.git",
     "directory": "npm/vanity-address-darwin-arm64"
   },
   "os": [

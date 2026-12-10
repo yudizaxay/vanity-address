@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How vanity-address verifies addresses — honest coverage per chain</title>
+<meta name="description" content="Which of the 49 supported chains have key-to-address test vectors from outside the codebase, which only partly, and which not yet. Run vanity-address selftest yourself." />
+<link rel="canonical" href="https://vanity-address.online/how-we-verify/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="vanity-address" />
+<meta property="og:url" content="https://vanity-address.online/how-we-verify/" />
+<meta property="og:title" content="How vanity-address verifies addresses — honest coverage per chain" />
+<meta property="og:description" content="Which of the 49 supported chains have key-to-address test vectors from outside the codebase, which only partly, and which not yet. Run vanity-address selftest yourself." />
+<meta property="og:image" content="https://vanity-address.online/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How vanity-address verifies addresses — honest coverage per chain" />
+<meta name="twitter:description" content="Which of the 49 supported chains have key-to-address test vectors from outside the codebase, which only partly, and which not yet. Run vanity-address selftest yourself." />
+<meta name="twitter:image" content="https://vanity-address.online/assets/og.png" />
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/guide.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "How vanity-address verifies addresses — honest coverage per chain",
+      "url": "https://vanity-address.online/how-we-verify/",
+      "description": "Which of the 49 supported chains have key-to-address test vectors from outside the codebase, which only partly, and which not yet. Run vanity-address selftest yourself.",
+      "dateModified": "2026-11-12",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "vanity-address",
+        "url": "https://vanity-address.online/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://vanity-address.online/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "How we verify",
+          "item": "https://vanity-address.online/how-we-verify/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34" /><span>vanity-address</span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Site">
+      <a href="../generate/">Web app</a>
+      <a href="../#download">Download</a>
+      <a href="../#how">How it works</a>
+      <a href="../#deploy">Contracts</a>
+      <a href="../#demo">Demo</a>
+      <a href="../chains/">Chains</a>
+      <a href="../vanity-address-difficulty/">Difficulty</a>
+      <a href="../#install">Install</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../#security">Security</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-cta" href="https://github.com/axayrsingh/vanity-address" target="_blank" rel="noopener" aria-label="Star on GitHub">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span class="cta-text">Star on GitHub</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div class="wrap">
+    <main>
+      <p class="kicker">Trust</p>
+      <h1>How we verify addresses</h1>
+      <p class="lede">A prefix check cannot catch a wrong hash. Version 0.8.1 shipped wrong <code>sui</code> and <code>inj</code> addresses for exactly that reason, fixed in 0.8.2. Only a key-to-address pair produced outside this codebase can prove a derivation, so this page says plainly where that proof exists.</p>
+      <h2>Check it yourself</h2>
+      <pre><code>vanity-address selftest
+vanity-address verify --chain btc --address &lt;addr&gt; --key &lt;key&gt;</code></pre>
+      <h2>Coverage of 49 chains</h2>
+      <p><strong>Full (19):</strong> a secret-to-address vector from an independent source runs in the self-test. <code>ada</code>, <code>algo</code>, <code>aptos</code>, <code>btc</code>, <code>btc-segwit</code>, <code>doge</code>, <code>evm</code>, <code>hedera</code>, <code>icp</code>, <code>inj</code>, <code>ltc</code>, <code>near</code>, <code>sol</code>, <code>sui</code>, <code>ton</code>, <code>trx</code>, <code>xlm</code>, <code>xrp</code>, <code>xtz</code></p>
+      <p><strong>Encoding-only (9):</strong> only the hash-to-address encoding has an outside vector; the secret-to-hash step is not pinned. <code>bch</code>, <code>zec</code>, <code>stx</code>, <code>dcr</code>, <code>ckb</code>, <code>dot</code>, <code>erd</code>, <code>fil</code>, <code>kaspa</code></p>
+      <p><strong>Unverified (21):</strong> no outside vector yet. Send a small test amount first and compare with your wallet. <code>btc-taproot</code>, <code>dash</code>, <code>btg</code>, <code>rvn</code>, <code>mona</code>, <code>vtc</code>, <code>dgb</code>, <code>ppc</code>, <code>qtum</code>, <code>via</code>, <code>xpm</code>, <code>emc2</code>, <code>sys</code>, <code>nvc</code>, <code>cdn</code>, <code>cosmos</code>, <code>osmo</code>, <code>sei</code>, <code>tia</code>, <code>dydx</code>, <code>ksm</code></p>
+      <p>CI fails when a chain is added without being classified, so this list cannot drift silently.</p>
+      <h2>What this does not cover</h2>
+      <ul>
+        <li>No third-party audit has been done.</li>
+        <li>Vectors prove the derivation, not the randomness of the key source (the operating system's secure random generator).</li>
+        <li>GPU candidates are always re-derived and verified on the CPU before export.</li>
+      </ul>
+      <p>Details: <a href="https://github.com/axayrsingh/vanity-address/blob/main/docs/VERIFICATION.md">docs/VERIFICATION.md</a> and the <a href="https://github.com/axayrsingh/vanity-address/blob/main/docs/SECURITY-MODEL.md">security model</a>.</p>
+      <div class="ctas"><a class="btn btn-primary" href="../generate/">Open the generator</a></div>
+
+    </main>
+    <footer class="foot">
+      <p><a href="../">← vanity-address home</a> · <a href="../chains/">All supported chains</a> · MIT · <a href="https://github.com/axayrsingh/vanity-address">Source on GitHub</a> · Updated 2026-11-12</p>
+    </footer>
+  </div>
+<script>
+(function () {
+  var t = document.getElementById("navToggle");
+  var l = document.getElementById("navLinks");
+  if (!t || !l) return;
+  t.addEventListener("click", function () {
+    var open = l.classList.toggle("open");
+    t.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+})();
+</script>
+
+</body>
+</html>

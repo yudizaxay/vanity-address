@@ -17,7 +17,7 @@ if [[ -z "${VERSION}" ]]; then
 fi
 
 TAG="v${VERSION}"
-BASE="https://github.com/yudizaxay/vanity-address/releases/download/${TAG}"
+BASE="https://github.com/axayrsingh/vanity-address/releases/download/${TAG}"
 TMP="$(mktemp -d)"
 trap 'rm -rf "${TMP}"' EXIT
 

@@ -52,7 +52,7 @@ Alice keeps `sk_a`, shares only `pk_a`. Bob grinds `sk_b` so `address(pk_a ⊕ p
 1. Prefer **CLI or desktop** on a clean / air-gapped machine over a daily-driver browser.
 2. Use **short patterns** you can actually finish; do not grind for years on a hot laptop.
 3. Treat `--save` / downloads as **plaintext secrets** — encrypt, keep offline, shred extras.
-4. Always **`verify`** (or import into a known-good wallet and check the address) before sending value.
+4. Always **`verify`** (or import into a known-good wallet and check the address) before sending value. Run **`vanity-address selftest`** to see which chains have independent test vectors; for **encoding-only** / **UNVERIFIED** chains send a small test amount first (see [VERIFICATION.md](VERIFICATION.md)).
 5. For untrusted grinders, use **split-key** so the helper never holds the final private key.
 
 ## Related

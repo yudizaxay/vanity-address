@@ -8,7 +8,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 FORMULA="${ROOT}/Formula/vanity-address.rb"
 VERSION="${1:?Usage: $0 <version> e.g. 0.3.5}"
 TAG="v${VERSION}"
-URL="https://github.com/yudizaxay/vanity-address/archive/refs/tags/${TAG}.tar.gz"
+URL="https://github.com/axayrsingh/vanity-address/archive/refs/tags/${TAG}.tar.gz"
 
 echo "Fetching ${URL} ..."
 SHA256="$(curl -fsSL "${URL}" | shasum -a 256 | awk '{print $1}')" || {
