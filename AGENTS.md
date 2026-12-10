@@ -247,7 +247,8 @@ make homebrew-formula VER=X.Y.Z
 ## Pending / optional next steps
 
 - [ ] **Warn affected users:** `npm deprecate "vanity-address@<0.8.2" …`, GitHub Security Advisory; decide on crates.io yank of older versions
-- [ ] Independent key → address vectors for Bitcoin-family forks, puzzle, split-key, btc-taproot (before adding chains)
+- [ ] Independent key → address vectors for Bitcoin-family forks, puzzle, split-key, btc-taproot (before adding chains) — `selftest` shows the gap (19 full / 9 encoding-only / 21 unverified); needs an independent reference (e.g. `bip_utils` in a venv)
+- [ ] Trust plan: Winget/Scoop manifests; verify the release `attest-build-provenance` + `SHA256SUMS` on the next real release; later: BIP39 seed output (EVM/SOL/BTC), third-party audit
 - [ ] Next chains (0.9.0): Terra, Kava, Juno, Akash, Stargaze, XDC, Nano
 - [ ] Verify npm README wallet names (Leather/Xverse, Neuron, Electron Cash, Decrediton) — written from memory, unverified
 - [ ] Optional: list chains by name in the main README (currently only the count)
