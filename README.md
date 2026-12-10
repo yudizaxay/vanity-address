@@ -117,9 +117,9 @@ Keys exist only in the open tab and are never stored or sent anywhere. The devic
 **Quick start (Linux):**
 
 ```bash
-# Replace 0.8.2 if a newer release exists: https://github.com/axayrsingh/vanity-address/releases/latest
-curl -LO https://github.com/axayrsingh/vanity-address/releases/download/v0.8.2/VanityAddress-0.8.2-Linux-CLI.tar.gz
-tar xzf VanityAddress-0.8.2-Linux-CLI.tar.gz
+# Replace 0.8.3 if a newer release exists: https://github.com/axayrsingh/vanity-address/releases/latest
+curl -LO https://github.com/axayrsingh/vanity-address/releases/download/v0.8.3/VanityAddress-0.8.3-Linux-CLI.tar.gz
+tar xzf VanityAddress-0.8.3-Linux-CLI.tar.gz
 ./vanity-address
 ```
 

@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.3] - 2026-12-10
+
 ### Added
 
 - `vanity-address selftest`: runs pinned key → address vectors and prints how well each chain is verified (full / encoding-only / unverified). A CI test fails when a chain is added without being classified. See `docs/VERIFICATION.md` and https://vanity-address.online/how-we-verify/
@@ -11,6 +13,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- Dependencies: Tauri 2.13 (`tauri`, `tauri-build`, `@tauri-apps/api`, `@tauri-apps/cli`), `tauri-plugin-dialog` 2.9, `tauri-plugin-opener` 2.7.3, `secp256k1` 0.29.100, `clap`, `ctrlc`, `serde_json`, `crc32fast`, `opencl3` patch/minor updates
 - GitHub account renamed `yudizaxay` → `axayrsingh`; repository, Homebrew tap and docs links updated (old URLs redirect)
 
 ## [0.8.2] - 2026-11-30
